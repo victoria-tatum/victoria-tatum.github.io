@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Victoria Tatum"
+  description: Research Topic TBD
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+#      - href: research.qmd
+#        text: Research
+      - text: Assignments
+        menu:
+          - assignment01.qmd
+      - href: cv.qmd
+        text: Resume
+    right:
+      - icon: github
+        href: https://github.com/victoria-tatum
+      - icon: envelope
+        href: mailto:Victoria.Tatum@utdallas.edu
+
+format:
+  html:
+    theme:
+      - vapor
+      - brand
+    css: styles.css
+    toc: true
+
+editor: visual
+

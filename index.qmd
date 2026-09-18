@@ -1,8 +1,17 @@
 ---
 title: "Victoria Tatum"
+format: html
+image: files/Selfie(Small).jpg
+about:
+  template: trestles
 ---
-Website Improvements Underway
+Website Improvements Underway -->
 
-::: {style="text-align: center;"}
-<img src="files/cat day GIF.gif" width="500"/>
-:::
+<img src="files/cat day GIF.gif" width="250"/> 
+
+Recent Improvements:
+
+ - Added profile picture
+ - Used a template for this home page
+ - Created my Assignment 2 page and actually used some html for it
+

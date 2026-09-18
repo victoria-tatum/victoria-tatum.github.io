@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – Victoria Tatum</title>
+<title>Assignment 02 – Victoria Tatum</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1a7b99559d3e166463ef4e28f2d0de8b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4779e10216e4110b640cb9e52e7a7e29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -140,6 +140,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./assignment01.html">
  <span class="dropdown-text">Assignment 01</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./assignment02.html">
+ <span class="dropdown-text">Assignment 02</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -169,15 +173,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#using-google-trends-manually" id="toc-using-google-trends-manually" class="nav-link active" data-scroll-target="#using-google-trends-manually">Using Google Trends Manually</a></li>
+  <li><a href="#using-the-gtrends-r-command" id="toc-using-the-gtrends-r-command" class="nav-link" data-scroll-target="#using-the-gtrends-r-command">Using the gtrends R command</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">About</h1>
+<h1 class="title">Assignment 02</h1>
 </div>
 
 
@@ -194,15 +205,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>About this site</p>
+<section id="using-google-trends-manually" class="level2">
+<h2 class="anchored" data-anchor-id="using-google-trends-manually">Using Google Trends Manually</h2>
+<div>
+<h3 class="anchored">
+Relative Interest in “Trump” “Kamala Harris” and “Election” over the last 5 years:
+</h3>
+<script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/4564_RC01/embed_loader.js"></script>
+<script type="text/javascript">
+    trends.embed.renderExploreWidget("TIMESERIES", {"comparisonItem":[{"keyword":"Trump","geo":"US","time":"2021-09-15 2026-09-15"},{"keyword":"Kamala Harris","geo":"US","time":"2021-09-15 2026-09-15"},{"keyword":"Election","geo":"US","time":"2021-09-15 2026-09-15"}],"category":0,"property":""}, {"exploreQuery":"date=today%205-y&geo=US&q=Trump,Kamala%20Harris,Election&hl=en&legacy","guestPath":"https://trends.google.com:443/trends/embed/"});
+  </script>
+</div>
+<div>
+<h3 class="anchored">
+Relative interest in “Trump” over the last 5 years:
+</h3>
+<script type="text/javascript">
+    trends.embed.renderExploreWidget("TIMESERIES", {"comparisonItem":[{"keyword":"Trump","geo":"US","time":"2021-09-15 2026-09-15"}],"category":0,"property":""}, {"exploreQuery":"date=today%205-y&geo=US&q=Trump&hl=en&legacy","guestPath":"https://trends.google.com:443/trends/embed/"});
+  </script>
+</div>
+<div>
+<h3 class="anchored">
+Other Manual Google Trends Pulls
+</h3>
+<p>Includes a comparison of Trump Interest over 24 hours from Different Search Queries. (listen, I know that this pdf is garbage, but I really didn’t want to have to download more libraries and learn more html to fix it, I still need to figure out the R code)</p>
+<iframe src="files/Tatum-Assignment02.pdf" width="90%" height="800px">
+</iframe>
+</div>
+</section>
+<section id="using-the-gtrends-r-command" class="level2">
+<h2 class="anchored" data-anchor-id="using-the-gtrends-r-command">Using the gtrends R command</h2>
+<p>I ran it once and it did display, but I didn’t want to keep running it because I didn’t know if it would keep generating new files and being obnoxious to the gtrends API. Once I better understand the code, I will re-implement it :)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">+</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2</code></pre>
 </div>
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># library(gtrendsR) library(readr) TrumpHarrisElection &lt;- gtrends(c("Trump", "Harris", "election"), onlyInterest = TRUE, geo = "US", gprop = "web", time = "today+5-y", # last five years category = 0) the_df &lt;- TrumpHarrisElection$interest_over_time plot(TrumpHarrisElection) # Cache the raw pull — the next call will not return the same numbers write_csv(the_df, paste0("gtrends_us_5y_", Sys.Date(), ".csv"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -278,7 +327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/victoria-tatum\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

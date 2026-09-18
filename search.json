@@ -4,13 +4,27 @@
     "href": "index.html",
     "title": "Victoria Tatum",
     "section": "",
-    "text": "Website Improvements Underway"
+    "text": "Website Improvements Underway –&gt;\n\nRecent Improvements:\n\nAdded profile picture\nUsed a template for this home page\nCreated my Assignment 2 page and actually used some html for it"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "assignment02.html",
+    "href": "assignment02.html",
+    "title": "Assignment 02",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Includes a comparison of Trump Interest over 24 hours from Different Search Queries. (listen, I know that this pdf is garbage, but I really didn’t want to have to download more libraries and learn more html to fix it, I still need to figure out the R code)"
+  },
+  {
+    "objectID": "assignment02.html#using-google-trends-manually",
+    "href": "assignment02.html#using-google-trends-manually",
+    "title": "Assignment 02",
+    "section": "",
+    "text": "Includes a comparison of Trump Interest over 24 hours from Different Search Queries. (listen, I know that this pdf is garbage, but I really didn’t want to have to download more libraries and learn more html to fix it, I still need to figure out the R code)"
+  },
+  {
+    "objectID": "assignment02.html#using-the-gtrends-r-command",
+    "href": "assignment02.html#using-the-gtrends-r-command",
+    "title": "Assignment 02",
+    "section": "Using the gtrends R command",
+    "text": "Using the gtrends R command\nI ran it once and it did display, but I didn’t want to keep running it because I didn’t know if it would keep generating new files and being obnoxious to the gtrends API. Once I better understand the code, I will re-implement it :)\n\n\nShow Code\n1+1\n\n\n[1] 2\n\n\nShow Code\n# library(gtrendsR) library(readr) TrumpHarrisElection &lt;- gtrends(c(\"Trump\", \"Harris\", \"election\"), onlyInterest = TRUE, geo = \"US\", gprop = \"web\", time = \"today+5-y\", # last five years category = 0) the_df &lt;- TrumpHarrisElection$interest_over_time plot(TrumpHarrisElection) # Cache the raw pull — the next call will not return the same numbers write_csv(the_df, paste0(\"gtrends_us_5y_\", Sys.Date(), \".csv\"))"
   }
 ]

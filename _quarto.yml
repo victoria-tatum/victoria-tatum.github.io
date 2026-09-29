@@ -15,6 +15,7 @@ website:
         menu:
           - assignment01.qmd
           - assignment02.qmd
+          - assignment03.qmd
       - href: cv.qmd
         text: Resume
     right:

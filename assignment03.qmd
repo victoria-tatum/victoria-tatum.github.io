@@ -1,0 +1,49 @@
+---
+title: "Assignment 03"
+format: html
+code-overfow: wrap
+---
+
+# In-class Workshop
+
+During class on 9/22/26, I used some of the sample code and changed it to focus on the six specific counties in TX State House District 9.
+
+```{r}
+#| code-fold: TRUE
+#| code-summary: "Show Code"
+library(tidycensus)
+library(DT)
+district9_demos <- get_acs(geography = "county", variables = c(median_income  = "B19013_001", bach_degree    = "B15003_022", med_home_value = "B25077_001"), state = "TX", county = c("Angelina", "Houston", "Polk", "Trinity", "Tyler", "San Augustine"), year  = 2024)
+DT::datatable(district9_demos)
+
+```
+
+# Deliverables for Assignment 03
+
+```{r}
+#| include = FALSE
+source("files/assignment03.R")
+```
+
+Map 1
+
+```{r}
+plot1
+```
+
+Map 2
+
+```{r}
+plot2
+```
+
+Table
+
+```{r}
+table
+```
+
+# Source Code and Methods notes
+[Download the R script](files/assignment03.R)
+
+Texas House District is a rural, low density, and relatively low income area. This means that the margins of error for the ACS 5 year estimates are often 40-60% of the estimate itself. To account for that, I tried grouping income brackets by $25,000. This improved the proportion of the margin of error to the estimate, but not enough to make the census tracts distinct from one another.

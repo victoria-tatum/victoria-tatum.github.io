@@ -1,0 +1,92 @@
+---
+title: "Assignment 04"
+format: html
+code-overfow: wrap
+code-fold: true
+---
+
+```{r}
+#| include: false
+
+library(tidyverse)
+library(polite)
+library(rvest)
+library(chromote)
+```
+
+# Part 1: Practicing Introductory Web Scraping
+
+## 1.a: Getting Familiar with HTML
+
+First I got familiar with recognizing and using some HTML elements. I created the following text with HTML:
+
+```{=html}
+<h1>This is a heading</h1>
+<p id="first">
+This is a paragraph. I am writing words in this paragraph.</p>
+<p>This is another paragraph. <b> This sentence is bold. </b></p>
+<p class="important">
+This is an important paragraph. <i> Look, italics! </i> This is a bulleted list of things I like (non-exhaustive):
+</p>
+<ul> 
+  <li> Matcha </li>
+  <li> Cats </li>
+  <li> Math </li>
+</ul>
+```
+
+<details>
+
+<summary>Code</summary>
+
+``` html
+<h1>This is a heading</h1>
+<p id="first">
+This is a paragraph. I am writing words in this paragraph.</p>
+<p>This is another paragraph. <b> This sentence is bold. </b></p>
+<p class="important">
+This is an important paragraph. <i> Look, italics! </i> This is a bulleted list of things I like (non-exhaustive):
+</p>
+<ul> 
+  <li> Matcha </li>
+  <li> Cats </li>
+  <li> Math </li>
+</ul>
+```
+
+</details>
+
+## 1.b: Following Ch. 24 of *R for Data Science (2e)*
+
+```{r}
+#| code-fold: TRUE
+#| classes: .text-secondary
+
+htmltest <- minimal_html('
+<h1>This is a heading</h1>
+<p id="first">
+This is a paragraph. I am writing words in this paragraph.</p>
+<p>This is another paragraph. <b> This sentence is bold. </b></p>
+<p class="important">
+This is an important paragraph. <i> Look, italics! </i> This is a bulleted list of things I like (non-exhaustive):
+</p>
+<ul> 
+  <li> Matcha </li>
+  <li> Cats </li>
+  <li> Math </li>
+</ul>
+')
+heading <- html_element(htmltest, "h1")
+class(heading)
+```
+
+# Part 2: In-Class Workshop
+
+```{r}
+#| include = FALSE
+source("files/epps6302_workshop_webscraping.R")
+```
+
+```{r}
+DT::datatable(books)
+```

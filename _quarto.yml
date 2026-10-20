@@ -16,6 +16,8 @@ website:
           - assignment01.qmd
           - assignment02.qmd
           - assignment03.qmd
+          - assignment04.qmd
+          - assignment05.qmd
       - href: cv.qmd
         text: Resume
     right:
@@ -28,7 +30,6 @@ format:
   html:
     theme:
       - vapor
-      - brand
     css: styles.css
     toc: true
 

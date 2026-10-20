@@ -6,29 +6,39 @@ code-overflow: wrap
 
 ## Using Google Trends Manually
 
-<div>
-<h3> Relative Interest in "Trump" "Kamala Harris" and "Election" over the last 5 years: </h3>
-  <script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/4564_RC01/embed_loader.js"></script>
-  <script type="text/javascript">
+::: {}
+<h3>Relative Interest in "Trump" "Kamala Harris" and "Election" over the last 5 years:</h3>
+
+```{=html}
+<script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/4564_RC01/embed_loader.js"></script>
+```
+
+```{=html}
+<script type="text/javascript">
     trends.embed.renderExploreWidget("TIMESERIES", {"comparisonItem":[{"keyword":"Trump","geo":"US","time":"2021-09-15 2026-09-15"},{"keyword":"Kamala Harris","geo":"US","time":"2021-09-15 2026-09-15"},{"keyword":"Election","geo":"US","time":"2021-09-15 2026-09-15"}],"category":0,"property":""}, {"exploreQuery":"date=today%205-y&geo=US&q=Trump,Kamala%20Harris,Election&hl=en&legacy","guestPath":"https://trends.google.com:443/trends/embed/"});
   </script>
-</div>
+```
+:::
 
-<div>
+::: {}
 <h3>Relative interest in "Trump" over the last 5 years:</h3>
-  <script type="text/javascript">
+
+```{=html}
+<script type="text/javascript">
     trends.embed.renderExploreWidget("TIMESERIES", {"comparisonItem":[{"keyword":"Trump","geo":"US","time":"2021-09-15 2026-09-15"}],"category":0,"property":""}, {"exploreQuery":"date=today%205-y&geo=US&q=Trump&hl=en&legacy","guestPath":"https://trends.google.com:443/trends/embed/"});
   </script>
-</div>
+```
+:::
 
-<div>
+::: {}
 <h3>Other Manual Google Trends Pulls</h3>
-Includes a comparison of Trump Interest over 24 hours from Different Search Queries.
-(listen, I know that this pdf is garbage, but I really didn't want to have to download more libraries and learn more html to fix it, I still need to figure out the R code)
+
+Includes a comparison of Trump Interest over 24 hours from Different Search Queries. (listen, I know that this pdf is garbage, but I really didn't want to have to download more libraries and learn more html to fix it, I still need to figure out the R code)
 
 <iframe src="files/Tatum-Assignment02.pdf" width="90%" height="800px">
+
 </iframe>
-</div>
+:::
 
 ## Using the gtrends R command
 

@@ -5,13 +5,13 @@ image: files/Selfie(Small).jpg
 about:
   template: trestles
 ---
-Website Improvements Underway -->
 
-<img src="files/cat day GIF.gif" width="250"/> 
+Website Improvements Underway --\>
+
+<img src="files/cat day GIF.gif" width="250"/>
 
 Recent Improvements:
 
- - Added profile picture
- - Used a template for this home page
- - Created my Assignment 2 page and actually used some html for it
-
+- Added profile picture
+- Used a template for this home page
+- Created my Assignment 2 page and actually used some html for it

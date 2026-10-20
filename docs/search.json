@@ -33,5 +33,40 @@
     "title": "Assignment 02",
     "section": "Using the gtrends R command",
     "text": "Using the gtrends R command\nI ran it once and it did display, but I didn’t want to keep running it because I didn’t know if it would keep generating new files and being obnoxious to the gtrends API. Once I better understand the code, I will re-implement it :)\n\n\nShow Code\n1+1\n\n\n[1] 2\n\n\nShow Code\n# library(gtrendsR) library(readr) TrumpHarrisElection &lt;- gtrends(c(\"Trump\", \"Harris\", \"election\"), onlyInterest = TRUE, geo = \"US\", gprop = \"web\", time = \"today+5-y\", # last five years category = 0) the_df &lt;- TrumpHarrisElection$interest_over_time plot(TrumpHarrisElection) # Cache the raw pull — the next call will not return the same numbers write_csv(the_df, paste0(\"gtrends_us_5y_\", Sys.Date(), \".csv\"))"
+  },
+  {
+    "objectID": "assignment04.html",
+    "href": "assignment04.html",
+    "title": "Assignment 04",
+    "section": "",
+    "text": "First I got familiar with recognizing and using some HTML elements. I created the following text with HTML:\n\n\nThis is a paragraph. I am writing words in this paragraph.\nThis is another paragraph.  This sentence is bold. \n\nThis is an important paragraph.  Look, italics!  This is a bulleted list of things I like (non-exhaustive):\n\n \n   Matcha \n   Cats \n   Math \n\n\n\nCode\n\n&lt;h1&gt;This is a heading&lt;/h1&gt;\n&lt;p id=\"first\"&gt;\nThis is a paragraph. I am writing words in this paragraph.&lt;/p&gt;\n&lt;p&gt;This is another paragraph. &lt;b&gt; This sentence is bold. &lt;/b&gt;&lt;/p&gt;\n&lt;p class=\"important\"&gt;\nThis is an important paragraph. &lt;i&gt; Look, italics! &lt;/i&gt; This is a bulleted list of things I like (non-exhaustive):\n&lt;/p&gt;\n&lt;ul&gt; \n  &lt;li&gt; Matcha &lt;/li&gt;\n  &lt;li&gt; Cats &lt;/li&gt;\n  &lt;li&gt; Math &lt;/li&gt;\n&lt;/ul&gt;\n\n\n\n\n\n\nCode\nhtmltest &lt;- minimal_html('\n&lt;h1&gt;This is a heading&lt;/h1&gt;\n&lt;p id=\"first\"&gt;\nThis is a paragraph. I am writing words in this paragraph.&lt;/p&gt;\n&lt;p&gt;This is another paragraph. &lt;b&gt; This sentence is bold. &lt;/b&gt;&lt;/p&gt;\n&lt;p class=\"important\"&gt;\nThis is an important paragraph. &lt;i&gt; Look, italics! &lt;/i&gt; This is a bulleted list of things I like (non-exhaustive):\n&lt;/p&gt;\n&lt;ul&gt; \n  &lt;li&gt; Matcha &lt;/li&gt;\n  &lt;li&gt; Cats &lt;/li&gt;\n  &lt;li&gt; Math &lt;/li&gt;\n&lt;/ul&gt;\n')\nheading &lt;- html_element(htmltest, \"h1\")\nclass(heading)\n\n\n[1] \"xml_node\""
+  },
+  {
+    "objectID": "assignment04.html#a-getting-familiar-with-html",
+    "href": "assignment04.html#a-getting-familiar-with-html",
+    "title": "Assignment 04",
+    "section": "",
+    "text": "First I got familiar with recognizing and using some HTML elements. I created the following text with HTML:\n\n\nThis is a paragraph. I am writing words in this paragraph.\nThis is another paragraph.  This sentence is bold. \n\nThis is an important paragraph.  Look, italics!  This is a bulleted list of things I like (non-exhaustive):\n\n \n   Matcha \n   Cats \n   Math \n\n\n\nCode\n\n&lt;h1&gt;This is a heading&lt;/h1&gt;\n&lt;p id=\"first\"&gt;\nThis is a paragraph. I am writing words in this paragraph.&lt;/p&gt;\n&lt;p&gt;This is another paragraph. &lt;b&gt; This sentence is bold. &lt;/b&gt;&lt;/p&gt;\n&lt;p class=\"important\"&gt;\nThis is an important paragraph. &lt;i&gt; Look, italics! &lt;/i&gt; This is a bulleted list of things I like (non-exhaustive):\n&lt;/p&gt;\n&lt;ul&gt; \n  &lt;li&gt; Matcha &lt;/li&gt;\n  &lt;li&gt; Cats &lt;/li&gt;\n  &lt;li&gt; Math &lt;/li&gt;\n&lt;/ul&gt;"
+  },
+  {
+    "objectID": "assignment04.html#b-following-ch.-24-of-r-for-data-science-2e",
+    "href": "assignment04.html#b-following-ch.-24-of-r-for-data-science-2e",
+    "title": "Assignment 04",
+    "section": "",
+    "text": "Code\nhtmltest &lt;- minimal_html('\n&lt;h1&gt;This is a heading&lt;/h1&gt;\n&lt;p id=\"first\"&gt;\nThis is a paragraph. I am writing words in this paragraph.&lt;/p&gt;\n&lt;p&gt;This is another paragraph. &lt;b&gt; This sentence is bold. &lt;/b&gt;&lt;/p&gt;\n&lt;p class=\"important\"&gt;\nThis is an important paragraph. &lt;i&gt; Look, italics! &lt;/i&gt; This is a bulleted list of things I like (non-exhaustive):\n&lt;/p&gt;\n&lt;ul&gt; \n  &lt;li&gt; Matcha &lt;/li&gt;\n  &lt;li&gt; Cats &lt;/li&gt;\n  &lt;li&gt; Math &lt;/li&gt;\n&lt;/ul&gt;\n')\nheading &lt;- html_element(htmltest, \"h1\")\nclass(heading)\n\n\n[1] \"xml_node\""
+  },
+  {
+    "objectID": "assignment05.html",
+    "href": "assignment05.html",
+    "title": "Assignment 05",
+    "section": "",
+    "text": "In class Workshop (Modified)\n\nManual Downloading of PDFs using jsonlite\nUsed a modified version of the provided code to download 69 “Daily Digest” pdf documents from 2025 and 2026. Download the R script\n\n\nUsing API to retrieve the same PDFs\nSigned up for the Government Data API and tried the following query: { “query”: “Daily Digest” publishdate:range(2025,2026), “pageSize”: 100, “offsetMark”: “*”, “sorts”: [ { “field”: “relevancy”, “sortOrder”: “DESC” } ], “historical”: true, “resultLevel”: “default” }\nIt returned: { “message”: “Oops, Something went wrong, Please contact govinfo team for further assistance” }"
+  },
+  {
+    "objectID": "assignment05.html#manual-downloading-of-pdfs-using-jsonlite",
+    "href": "assignment05.html#manual-downloading-of-pdfs-using-jsonlite",
+    "title": "Assignment 05",
+    "section": "",
+    "text": "Used a modified version of the provided code to download 69 “Daily Digest” pdf documents from 2025 and 2026. Download the R script"
   }
 ]

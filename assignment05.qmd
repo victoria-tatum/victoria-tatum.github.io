@@ -1,0 +1,17 @@
+---
+title: "Assignment 05"
+format: html
+code-overfow: wrap
+---
+
+# In class Workshop (Modified)
+
+### Manual Downloading of PDFs using jsonlite
+
+Used a modified version of the provided code to download 69 "Daily Digest" pdf documents from 2025 and 2026. [Download the R script](files/assignment03.R)
+
+### Using API to retrieve the same PDFs
+
+Signed up for the Government Data API and tried the following query: { "query": "Daily Digest" publishdate:range(2025,2026), "pageSize": 100, "offsetMark": "\*", "sorts": \[ { "field": "relevancy", "sortOrder": "DESC" } \], "historical": true, "resultLevel": "default" }
+
+It returned: { "message": "Oops, Something went wrong, Please contact govinfo team for further assistance" }

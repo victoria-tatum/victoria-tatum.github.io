@@ -1,1 +1,30 @@
 /* css styles */
+
+.text-secondary .cell-output,
+.text-secondary .cell-output pre {
+  color: inherit;
+}
+
+/* Match DT table text and controls */
+.dataTables_wrapper {
+  color: var(--bs-secondary-color);
+}
+
+/* Search label and page-size selector label */
+.dataTables_filter,
+.dataTables_length,
+.dataTables_info {
+  color: var(--bs-secondary-color);
+}
+
+/* Search input and page-size dropdown */
+.dataTables_filter input,
+.dataTables_length select {
+  color: var(--bs-secondary-color);
+}
+
+/* Pagination buttons */
+.dataTables_paginate .paginate_button,
+.dataTables_paginate .page-link {
+  color: var(--bs-secondary-color);
+}

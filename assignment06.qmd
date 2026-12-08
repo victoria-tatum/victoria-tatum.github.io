@@ -1,0 +1,50 @@
+---
+title: "Assignment 06"
+format: html
+code-overfow: wrap
+---
+```{r}
+#| label: Libraries
+#| include: false
+
+library(tidyverse)
+library(polite)
+library(rvest)
+library(chromote)
+library(quanteda)
+library(quanteda.textmodels)
+library(quanteda.textstats)
+library(quanteda.textplots)
+library(readtext)
+library(devtools)
+library(quanteda.corpora)
+library(newsmap)
+library(seededlda)
+```
+# Quanteda Tutorial Ch. 1-4
+
+## Chapter 1
+
+### Installing Packages
+
+I successfully intalled the recommended packages. Note that I have installed the most recent version of quanteda while the Quanteda Tutorial was written for 3.2.5. 
+```{r}
+#| classes: .text-secondary
+packageVersion("quanteda")
+```
+
+### Practicing Basic R Commands
+#### Vectors
+I created the following example vectors:
+```{r}
+num <- c(2, 3, 5, 7, 11)
+char <- c("R", "Python", "HTML", "Bash", "Quarto")
+num_char <- c("First", 1, "Second", 2, "Third", 3, "Potato")
+```
+Then I practiced using various functions on the vectors:
+```{r}
+#| classes: .text-secondary
+num[3]
+num[3:5]
+num[c(1, 3, 5)]
+```

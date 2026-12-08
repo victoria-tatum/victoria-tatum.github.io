@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas teacher shortage YouTube comments: data explorer</title>
+<style>
+  :root { --ink:#1a202c; --muted:#5a6578; --line:#d9dee7; --bg:#f6f8fb; --card:#fff; --accent:#2b6cb0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header, main { max-width:1180px; margin:0 auto; padding:0 16px; }
+  header { padding-top:18px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  h2 { font-size:15px; margin:0 0 8px; }
+  .muted { color:var(--muted); }
+  .help { color:var(--muted); font-size:12px; margin-top:3px; max-width:340px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:12px 0; }
+  .filters { display:flex; flex-wrap:wrap; gap:14px 26px; align-items:flex-start; }
+  .filters fieldset { border:0; margin:0; padding:0; }
+  .filters legend { font-weight:600; font-size:12px; color:var(--muted); padding:0 0 3px; }
+  .filters label { display:block; margin:1px 0; }
+  .filters .row label { display:inline; margin-right:10px; }
+  input[type=month], input[type=search], select { font:inherit; padding:3px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  button { font:inherit; padding:4px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  details.panel summary { cursor:pointer; font-weight:600; font-size:15px; }
+  dl.gloss { display:grid; grid-template-columns:minmax(150px,210px) 1fr; gap:6px 16px; margin:10px 0 0; }
+  dl.gloss dt { font-weight:600; }
+  dl.gloss dd { margin:0; }
+  dl.gloss .sub { margin:4px 0 0; padding-left:16px; }
+  code { background:#eef2f7; padding:0 4px; border-radius:3px; font-size:12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin:12px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card .v { font-size:22px; font-weight:650; }
+  .card .l { color:var(--muted); font-size:12px; cursor:help; border-bottom:1px dotted var(--muted); display:inline-block; }
+  .card .n { font-size:12px; margin-top:2px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:12px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .grid { stroke:#e3e8ef; stroke-width:1; }
+  svg .axis { font-size:10px; fill:#5a6578; }
+  .legend span { margin-right:12px; font-size:12px; }
+  .legend i { display:inline-block; width:10px; height:10px; margin-right:4px; border-radius:2px; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); white-space:nowrap; }
+  th[title] { cursor:help; }
+  th.sortable { cursor:pointer; }
+  th.sortable:hover { color:var(--ink); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+  footer { max-width:1180px; margin:0 auto; padding:0 16px 30px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Texas teacher shortage: YouTube comments, data explorer</h1>
+  <div class="muted" id="meta"></div>
+  <div class="muted">Counts and distributions only. Comment text and commenter names are not included in this page. Hover over dotted labels and column headings for definitions.</div>
+</header>
+<main>
+  <details class="panel" id="glossary" open>
+    <summary>What these terms mean</summary>
+    <dl class="gloss">
+      <dt>Topic group</dt>
+      <dd>Each video is placed in one of two groups, based on words in its title and description. These are our own labels, not an official or validated classification.
+        <div class="sub"><b>Shortage / staffing / quitting</b> (<span id="g-n-shortage"></span> videos): mentions a shortage, vacancies, quitting or leaving, resignations, retention, staffing, substitutes, a task force, recruiting or hiring, or uncertified teachers. Example: "Texas lawmakers addressing teacher shortage".</div>
+        <div class="sub"><b>Pay, certification &amp; other</b> (<span id="g-n-pay"></span> videos): mentions pay, salary or raises, certification, pensions or retirement, four-day weeks, or unions, and none of the shortage words above. Example: "Texas lawmakers propose $15,000 raise for teachers". A few hand-labeled videos do not follow this rule.</div>
+        <div class="sub">The 182 videos found by early manual searches were labeled by hand; the keyword rule agrees with those hand labels for 90% of them. In a spot check of 30 videos picked by the rule, about 5 were not clearly about a shortage, so expect some loosely related videos in both groups.</div>
+      </dd>
+      <dt>Even sample</dt>
+      <dd>A set of <span id="g-n-even"></span> videos found the same way for every month from Aug 2019 to May 2024: one search per month for "Texas teacher shortage", top 50 results, kept if they pass the keyword rule. Use it when comparing months or years, because every month got the same search effort. The other <span id="g-n-other"></span> videos came from earlier manual searches and are not evenly sampled. The number of videos still differs by month, because YouTube had more Texas shortage videos in some months than others.</dd>
+      <dt>Comment date vs video publish date</dt>
+      <dd>Comment date is when a comment was written. Comments keep arriving on old videos, so many comments are dated after the videos were published, and many after May 2024. "Study window" sets the comment date range to Aug 2019 to May 2024. The video publish date filter limits which videos are included.</dd>
+      <dt>Comment, reply, row</dt>
+      <dd>A <b>comment</b> is a top-level comment that starts a thread. A <b>reply</b> answers a comment. A <b>row</b> is either one. Counts labeled "comments" mean top-level comments only.</dd>
+      <dt>Distinct commenters</dt>
+      <dd>The number of different YouTube channel IDs among the rows shown. Names are not included in this page.</dd>
+      <dt>YouTube-reported comments</dt>
+      <dd>The comment count YouTube showed for the video on the collection date (comments plus replies). For every video collected, our counts match it.</dd>
+      <dt>Comments disabled</dt>
+      <dd>The video's owner turned comments off, so none could be collected. These videos count as videos but have no comments.</dd>
+      <dt>Concentration</dt>
+      <dd>The share of all rows that sit in the 1, 3 or 10 videos with the most comments, under the current filters.</dd>
+    </dl>
+  </details>
+
+  <section class="panel filters" aria-label="Filters">
+    <fieldset><legend>Topic group</legend>
+      <label><input type="checkbox" id="topic-shortage_staffing" checked> <span id="lbl-shortage"></span></label>
+      <label><input type="checkbox" id="topic-pay_certification_other" checked> <span id="lbl-pay"></span></label>
+      <div class="help">Our keyword-based labels. See "What these terms mean".</div>
+    </fieldset>
+    <fieldset><legend>Sample</legend>
+      <label><input type="checkbox" id="even-only"> <span id="lbl-even"></span></label>
+      <label><input type="checkbox" id="include-replies" checked> include replies</label>
+      <div class="help">The even sample uses the same search for every month, for fair comparisons over time.</div>
+    </fieldset>
+    <fieldset><legend>Comment date (when the comment was written)</legend>
+      <div class="row"><input type="month" id="c-from" aria-label="Comments from"> to <input type="month" id="c-to" aria-label="Comments to"></div>
+      <div class="row" style="margin-top:4px"><button type="button" id="btn-window">Study window (Aug 2019 - May 2024)</button>
+      <button type="button" id="btn-all">All dates</button></div>
+      <div class="help">Blank means no limit. Comments after May 2024 are included unless you limit this.</div>
+    </fieldset>
+    <fieldset><legend>Video publish date</legend>
+      <div class="row"><input type="month" id="p-from" aria-label="Videos from"> to <input type="month" id="p-to" aria-label="Videos to"></div>
+      <div class="help">Limits which videos are included, by when the video was posted.</div>
+    </fieldset>
+    <button type="button" id="btn-reset">Reset all</button>
+  </section>
+
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <section class="panel"><h2>Comments per month (by comment date)</h2><div id="chart-months"></div></section>
+  <section class="panel"><h2>Videos published per month</h2><div id="chart-published"></div></section>
+
+  <div class="grid2">
+    <section class="panel"><h2>Videos by number of comments + replies</h2><div id="chart-cpv"></div><div class="muted">Videos with comments disabled are excluded.</div></section>
+    <section class="panel"><h2>Comments by likes received</h2><div id="chart-likes"></div></section>
+    <section class="panel"><h2>Comments by length (characters)</h2><div id="chart-length"></div></section>
+    <section class="panel"><h2>Commenters by number of comments made</h2><div id="chart-authors"></div></section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel"><h2>By topic group and sample</h2><div class="tablewrap" id="table-breakdown"></div></section>
+    <section class="panel"><h2>Top channels by comments + replies</h2><div class="tablewrap" id="table-channels"></div></section>
+  </div>
+
+  <section class="panel">
+    <h2>Videos</h2>
+    <div class="tools">
+      <input type="search" id="video-filter" placeholder="Filter by title, channel or ID" aria-label="Filter videos">
+      <label>Show <select id="video-limit"><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option><option value="0">all</option></select></label>
+      <button type="button" id="btn-csv">Download table as CSV</button>
+      <span class="muted" id="video-count"></span>
+    </div>
+    <div class="tablewrap" id="table-videos"></div>
+  </section>
+</main>
+<footer>
+  Every number on this page respects the filters above. Click a column heading to sort. Counts are as of the collection date (2026-12-06).
+</footer>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

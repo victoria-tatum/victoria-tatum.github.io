@@ -1,0 +1,12 @@
+{
+  "requested": 442,
+  "kept": 442,
+  "reported_comments_total": 21724,
+  "videos_with_comments_disabled_or_unreported": 10,
+  "excluded": [],
+  "api_units_used": 9,
+  "kept_by_topic_group": {
+    "pay_certification_other": 93,
+    "shortage_staffing": 349
+  }
+}

@@ -1,0 +1,362 @@
+{
+ "months": 58,
+ "even_sample_videos": 382,
+ "even_sample_already_in_list": 122,
+ "even_sample_new": 260,
+ "per_month": {
+  "2019-08": {
+   "page1_results": 50,
+   "passing": 3,
+   "shortage_staffing": 3,
+   "pay_certification_other": 0
+  },
+  "2019-09": {
+   "page1_results": 50,
+   "passing": 1,
+   "shortage_staffing": 1,
+   "pay_certification_other": 0
+  },
+  "2019-10": {
+   "page1_results": 50,
+   "passing": 1,
+   "shortage_staffing": 1,
+   "pay_certification_other": 0
+  },
+  "2019-11": {
+   "page1_results": 50,
+   "passing": 3,
+   "shortage_staffing": 2,
+   "pay_certification_other": 1
+  },
+  "2019-12": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-01": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-02": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-03": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-04": {
+   "page1_results": 50,
+   "passing": 2,
+   "shortage_staffing": 1,
+   "pay_certification_other": 1
+  },
+  "2020-05": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-06": {
+   "page1_results": 50,
+   "passing": 0,
+   "shortage_staffing": 0,
+   "pay_certification_other": 0
+  },
+  "2020-07": {
+   "page1_results": 50,
+   "passing": 7,
+   "shortage_staffing": 3,
+   "pay_certification_other": 4
+  },
+  "2020-08": {
+   "page1_results": 50,
+   "passing": 3,
+   "shortage_staffing": 2,
+   "pay_certification_other": 1
+  },
+  "2020-09": {
+   "page1_results": 50,
+   "passing": 6,
+   "shortage_staffing": 2,
+   "pay_certification_other": 4
+  },
+  "2020-10": {
+   "page1_results": 50,
+   "passing": 2,
+   "shortage_staffing": 1,
+   "pay_certification_other": 1
+  },
+  "2020-11": {
+   "page1_results": 50,
+   "passing": 4,
+   "shortage_staffing": 4,
+   "pay_certification_other": 0
+  },
+  "2020-12": {
+   "page1_results": 50,
+   "passing": 4,
+   "shortage_staffing": 4,
+   "pay_certification_other": 0
+  },
+  "2021-01": {
+   "page1_results": 50,
+   "passing": 2,
+   "shortage_staffing": 2,
+   "pay_certification_other": 0
+  },
+  "2021-02": {
+   "page1_results": 50,
+   "passing": 6,
+   "shortage_staffing": 6,
+   "pay_certification_other": 0
+  },
+  "2021-03": {
+   "page1_results": 50,
+   "passing": 5,
+   "shortage_staffing": 1,
+   "pay_certification_other": 4
+  },
+  "2021-04": {
+   "page1_results": 50,
+   "passing": 3,
+   "shortage_staffing": 3,
+   "pay_certification_other": 0
+  },
+  "2021-05": {
+   "page1_results": 50,
+   "passing": 2,
+   "shortage_staffing": 1,
+   "pay_certification_other": 1
+  },
+  "2021-06": {
+   "page1_results": 50,
+   "passing": 2,
+   "shortage_staffing": 0,
+   "pay_certification_other": 2
+  },
+  "2021-07": {
+   "page1_results": 50,
+   "passing": 5,
+   "shortage_staffing": 4,
+   "pay_certification_other": 1
+  },
+  "2021-08": {
+   "page1_results": 50,
+   "passing": 4,
+   "shortage_staffing": 4,
+   "pay_certification_other": 0
+  },
+  "2021-09": {
+   "page1_results": 50,
+   "passing": 4,
+   "shortage_staffing": 4,
+   "pay_certification_other": 0
+  },
+  "2021-10": {
+   "page1_results": 50,
+   "passing": 3,
+   "shortage_staffing": 3,
+   "pay_certification_other": 0
+  },
+  "2021-11": {
+   "page1_results": 50,
+   "passing": 4,
+   "shortage_staffing": 3,
+   "pay_certification_other": 1
+  },
+  "2021-12": {
+   "page1_results": 50,
+   "passing": 5,
+   "shortage_staffing": 4,
+   "pay_certification_other": 1
+  },
+  "2022-01": {
+   "page1_results": 50,
+   "passing": 24,
+   "shortage_staffing": 24,
+   "pay_certification_other": 0
+  },
+  "2022-02": {
+   "page1_results": 50,
+   "passing": 9,
+   "shortage_staffing": 7,
+   "pay_certification_other": 2
+  },
+  "2022-03": {
+   "page1_results": 50,
+   "passing": 16,
+   "shortage_staffing": 15,
+   "pay_certification_other": 1
+  },
+  "2022-04": {
+   "page1_results": 50,
+   "passing": 10,
+   "shortage_staffing": 6,
+   "pay_certification_other": 4
+  },
+  "2022-05": {
+   "page1_results": 50,
+   "passing": 18,
+   "shortage_staffing": 10,
+   "pay_certification_other": 8
+  },
+  "2022-06": {
+   "page1_results": 50,
+   "passing": 15,
+   "shortage_staffing": 10,
+   "pay_certification_other": 5
+  },
+  "2022-07": {
+   "page1_results": 50,
+   "passing": 19,
+   "shortage_staffing": 19,
+   "pay_certification_other": 0
+  },
+  "2022-08": {
+   "page1_results": 50,
+   "passing": 31,
+   "shortage_staffing": 31,
+   "pay_certification_other": 0
+  },
+  "2022-09": {
+   "page1_results": 50,
+   "passing": 9,
+   "shortage_staffing": 9,
+   "pay_certification_other": 0
+  },
+  "2022-10": {
+   "page1_results": 50,
+   "passing": 5,
+   "shortage_staffing": 3,
+   "pay_certification_other": 2
+  },
+  "2022-11": {
+   "page1_results": 50,
+   "passing": 1,
+   "shortage_staffing": 1,
+   "pay_certification_other": 0
+  },
+  "2022-12": {
+   "page1_results": 50,
+   "passing": 1,
+   "shortage_staffing": 1,
+   "pay_certification_other": 0
+  },
+  "2023-01": {
+   "page1_results": 50,
+   "passing": 19,
+   "shortage_staffing": 9,
+   "pay_certification_other": 10
+  },
+  "2023-02": {
+   "page1_results": 50,
+   "passing": 16,
+   "shortage_staffing": 14,
+   "pay_certification_other": 2
+  },
+  "2023-03": {
+   "page1_results": 50,
+   "passing": 23,
+   "shortage_staffing": 18,
+   "pay_certification_other": 5
+  },
+  "2023-04": {
+   "page1_results": 50,
+   "passing": 9,
+   "shortage_staffing": 6,
+   "pay_certification_other": 3
+  },
+  "2023-05": {
+   "page1_results": 50,
+   "passing": 6,
+   "shortage_staffing": 5,
+   "pay_certification_other": 1
+  },
+  "2023-06": {
+   "page1_results": 50,
+   "passing": 5,
+   "shortage_staffing": 3,
+   "pay_certification_other": 2
+  },
+  "2023-07": {
+   "page1_results": 50,
+   "passing": 7,
+   "shortage_staffing": 5,
+   "pay_certification_other": 2
+  },
+  "2023-08": {
+   "page1_results": 50,
+   "passing": 17,
+   "shortage_staffing": 13,
+   "pay_certification_other": 4
+  },
+  "2023-09": {
+   "page1_results": 50,
+   "passing": 12,
+   "shortage_staffing": 10,
+   "pay_certification_other": 2
+  },
+  "2023-10": {
+   "page1_results": 50,
+   "passing": 13,
+   "shortage_staffing": 8,
+   "pay_certification_other": 5
+  },
+  "2023-11": {
+   "page1_results": 25,
+   "passing": 3,
+   "shortage_staffing": 3,
+   "pay_certification_other": 0
+  },
+  "2023-12": {
+   "page1_results": 18,
+   "passing": 1,
+   "shortage_staffing": 1,
+   "pay_certification_other": 0
+  },
+  "2024-01": {
+   "page1_results": 25,
+   "passing": 2,
+   "shortage_staffing": 2,
+   "pay_certification_other": 0
+  },
+  "2024-02": {
+   "page1_results": 33,
+   "passing": 3,
+   "shortage_staffing": 3,
+   "pay_certification_other": 0
+  },
+  "2024-03": {
+   "page1_results": 27,
+   "passing": 2,
+   "shortage_staffing": 2,
+   "pay_certification_other": 0
+  },
+  "2024-04": {
+   "page1_results": 15,
+   "passing": 3,
+   "shortage_staffing": 2,
+   "pay_certification_other": 1
+  },
+  "2024-05": {
+   "page1_results": 29,
+   "passing": 2,
+   "shortage_staffing": 2,
+   "pay_certification_other": 0
+  }
+ },
+ "rules": {
+  "texas": "\\b(texas|texan|texans|tx|isd|hisd|aisd|cisd|tea|abbott|houston|dallas|austin|san antonio|fort worth|el paso|lubbock|amarillo|waco|corpus christi|plano|garland|mesquite|arlington|irving|fort bend|cy-fair|katy|killeen|beaumont|odessa|midland|tsta|texas aft|uvalde)\\b",
+  "teacher": "teach|educator|substitute|school staff|classroom",
+  "shortage_staffing": "(shortage|vacanc|quit|leaving|leave the|left the|resign|attrition|turnover|exodus|staffing|short-staffed|substitute|task ?force|retention|retain|burn ?out|overload|recruit|hiring|hire\\b|hires\\b|uncertified|non-certified|teacher crisis|crisis in)",
+  "pay_certification_other": "(pay\\b|salar|raise|certif|pension|retire|four-day|4-day|union|tsta|aft\\b)"
+ }
+}

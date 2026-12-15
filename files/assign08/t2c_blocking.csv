@@ -1,0 +1,7 @@
+corruption_rate,blocking,candidate_pairs,true_matches_left_for_prob,true_matches_unreachable,links,tp,fp,fn,precision,recall,f1
+0.1,none,163216,4,0,99,99,0,1,1,0.99,0.9949748743718593
+0.1,last-name first letter,18738,4,0,99,99,0,1,1,0.99,0.9949748743718593
+0.2,none,165649,7,0,97,97,0,3,1,0.97,0.9847715736040609
+0.2,last-name first letter,19030,7,0,97,97,0,3,1,0.97,0.9847715736040609
+0.4,none,167281,9,0,93,93,0,7,1,0.93,0.9637305699481865
+0.4,last-name first letter,19055,9,3,93,93,0,7,1,0.93,0.9637305699481865

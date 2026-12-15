@@ -1,0 +1,21 @@
+type,corruption_rate,record_id_a,record_id_b,last_name_sim,first_name_sim,dob_sim,match_score,field_responsible,cause,blocked_out,error_at_chosen_threshold
+false negative,0.1,TRS_61,TEA_61,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.2,TRS_4,TEA_4,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.2,TRS_87,TEA_87,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.2,TRS_88,TEA_88,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.4,TRS_11,TEA_11,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.4,TRS_48,TEA_48,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.4,TRS_53,TEA_53,0.867,1,1,0.977,last name,"typo (last name, first letter: blocked)",TRUE,TRUE
+false negative,0.4,TRS_85,TEA_85,0.867,1,1,0.977,last name,typo (last name),FALSE,FALSE
+false negative,0.4,TRS_95,TEA_95,0.867,1,1,0.977,last name,"typo (last name, first letter: blocked)",TRUE,TRUE
+false negative,0.4,TRS_99,TEA_99,0.867,1,1,0.977,last name,"typo (last name, first letter: blocked)",TRUE,TRUE
+false positive,0.1,TRS_429,TEA_460,1,0.528,0.95,0.883,DOB,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_440,TEA_251,0.952,0.562,0.95,0.88,DOB,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_225,TEA_452,1,0,0.95,0.788,DOB,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_297,TEA_310,0.562,0,0.95,0.711,DOB,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_128,TEA_103,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_210,TEA_103,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_326,TEA_103,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_458,TEA_103,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_291,TEA_104,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE
+false positive,0.1,TRS_273,TEA_105,1,1,0,0.356,first name,unrelated people with similar names,FALSE,FALSE

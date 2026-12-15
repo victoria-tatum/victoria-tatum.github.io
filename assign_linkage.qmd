@@ -1,0 +1,224 @@
+---
+title: "Assignment 08: Record Linkage"
+subtitle: "Linking simulated TRS and TEA records with deterministic and probabilistic methods"
+format:
+  html:
+    code-fold: true
+    code-overflow: wrap
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(knitr)
+t <- \(f) read_csv(file.path("files/assign08", f), show_col_types = FALSE)
+k <- \(d, ...) kable(d, digits = 3, ...)
+```
+
+All numbers on this page come from [`files/assignment08.R`](files/assignment08.R), which builds on the workshop script `record_linkage_workshop.R`. Running `Rscript files/assignment08.R` from the project root regenerates every table in `files/assign08/` and the figure in `files/assign08_figs/`. The simulated records themselves are written to `data/linkage/`, which is in `.gitignore` and is not posted. The tables below show record IDs and similarity scores only, never names or dates of birth.
+
+::: {.callout-note collapse="true"}
+## AI use disclosure
+
+Claude Code (Anthropic) drafted the R script on this page and the first draft of the text. Its additions to the workshop code are the vectorized pair scoring, the evaluation and blocking functions, the m/u and EM weights, the error diagnosis and the plot. The data generator, the standardization and the three deterministic rules are the workshop's code, unchanged. I re-ran the script, checked the functions against the R documentation for `stringdist`, `dplyr` and `ggplot2`, and edited the interpretation.
+:::
+
+# 0. Set up
+
+The workshop script ran from top to bottom without error. Its deterministic rules found 80 / 9 / 4 links, the probabilistic step found 4 more, and precision was 1.00 with recall 0.97. Package versions: `stringdist` 0.9.17, `phonics` 1.4.0, `logger` 0.4.3 (R 4.5.2). `set.seed(42)` is reset before each simulation, so the TRS file and every uncorrupted TEA field are identical across corruption rates. Only the corrupted fields differ.
+
+# 1. Reading
+
+**What does the Fellegi-Sunter model estimate that the workshop's weighted score does not?** Fellegi-Sunter estimates, for every field, the probability of agreement among true matches (*m*) and among non-matches (*u*), along with the overall share of pairs that are matches. From these it gives each pair a posterior probability of being a match. The workshop's 0.40 / 0.30 / 0.30 score is a weighted average with weights set by judgment, so a score of 0.95 has no probabilistic meaning: it is not a 95% chance of a match.
+
+**Why does the paper treat records with a unique ID differently?** When two records share a reliable unique identifier, an exact match on it settles the question at almost no cost or risk, so those records are linked deterministically and taken out before the model runs. Leaving them in would also distort the model's estimates of *m*, *u* and the match rate, because the remaining pairs are the hard ones the model is actually needed for.
+
+# 2. Build
+
+## 2a. Corruption rate
+
+```{r}
+t("t2a_corruption_rates.csv") |>
+  select(corruption_rate, rule1, rule2, rule3, probabilistic, precision, recall, f1) |>
+  k(col.names = c("Corruption rate", "Rule 1", "Rule 2", "Rule 3", "Probabilistic",
+                  "Precision", "Recall", "F1"))
+```
+
+**Recall** changes the most (0.99 → 0.97 → 0.93), while precision stays at 1.00. Corruption is applied only to the 100 true matches. The 400 unrelated people in each file are independent random draws, so almost none of them share both a name and a birth date within one day, and the rules cannot be fooled into a false link. More corruption pushes matches out of Rule 1 (90 → 60) and into Rules 2 and 3 (abbreviated first names are caught by the first-initial rule, and one-day DOB shifts by the DOB-flex rule). What is left for the probabilistic step is last-name typos. A one-letter typo in a five-letter surname (Smith, Brown, Jones, Davis, Lopez) has a Jaro similarity of 0.867, so its workshop score is 0.4 × 0.867 + 0.3 + 0.3 = 0.947. That is just under the 0.95 cut-off, so the pair is missed. In a longer surname the same typo costs less (Garcia scores 0.956, Rodriguez 0.970), so it is linked. Recall therefore falls by the number of typos that happen to land in short surnames: 1, 3 and 7 people at the three rates.
+
+## 2b. Fixing the answer key
+
+```{r}
+t("t2b_answer_key_fix.csv") |>
+  k(col.names = c("Threshold", "P (first 100)", "R (first 100)", "F1 (first 100)",
+                  "P (full key)", "R (full key)", "F1 (full key)",
+                  "P (combined)", "R (combined)", "F1 (combined)"))
+```
+
+Removing the `slice(1:100)` moves the curve by **exactly zero**, because the validation set has exactly 100 rows: the shortcut happened to keep the whole key. To show what it would do with a larger key, I re-ran it with 150 true matches. Cutting that key to its first 100 rows counts the true links among the other 50 as false positives. At a threshold of 0.85, precision then falls from 1.00 to 0.71.
+
+```{r}
+t("t2b_slice_with_150_matches.csv") |> filter(threshold %in% c(0.75, 0.85, 0.95)) |>
+  select(key, threshold, links, tp, fp, precision, recall) |> k()
+```
+
+A key cut short calls real matches "false", so the shortcut understates precision and gives a reader a threshold chosen against the wrong answer. The workshop function also has a larger problem than the slice: it scores only the probabilistic pairs, so the 93 deterministic matches count as misses and recall looks like 0.07. The "combined" columns evaluate what the linked file actually contains (rules plus probabilistic links), and they are the basis for section 3.
+
+## 2c. Blocking on the first letter of the last name
+
+```{r}
+t("t2c_blocking.csv") |>
+  select(corruption_rate, blocking, candidate_pairs, true_matches_left_for_prob,
+         true_matches_unreachable, precision, recall) |>
+  k(col.names = c("Rate", "Blocking", "Candidate pairs", "True matches left",
+                  "Unreachable", "Precision", "Recall"))
+```
+
+The probabilistic step compares 407 × 407 = 165,649 pairs at the workshop rate (not 499 × 499: the rules have already linked 93 people). Blocking cuts this to 19,030, an 89% reduction. At rates 0.10 and 0.20 no true match is lost. At 0.40, **3 of 100 true matches become unreachable**, because their typo replaced the first letter of the surname. With the workshop weights, recall does not change, because those three pairs scored 0.947 and were missed anyway. With the log(m/u) weights from 2d they would score 0.977 and be linked, so under the final method blocking costs exactly 3 points of recall at rate 0.40. I can defend that count: a typo lands on a random letter, so the chance it hits the blocking key is one over the surname's length (1/5 to 1/9). Three of nine is more than that predicts, which is bad luck in a small sample rather than a flaw in the rule. A real project could recover them with a second pass that blocks on date of birth.
+
+## 2d. Data-driven weights
+
+For each field I counted agreement as an exact match on the standardized value and estimated *m* and *u* from all 250,000 TRS × TEA pairs, using the answer key at rate 0.20. Each weight is log(*m*/*u*), rescaled to sum to 1 so the score stays on the 0–1 scale and the workshop thresholds keep their meaning.
+
+```{r}
+t("t2d_m_u_weights.csv") |>
+  k(col.names = c("Field", "m", "u", "log(m/u)", "Normalized weight", "Workshop weight"))
+t("t2d_weights_by_rate.csv") |>
+  select(corruption_rate, weights, precision, recall, f1) |> k()
+```
+
+Date of birth deserves most of the weight (0.64): two unrelated people almost never share a birthday (*u* ≈ 0.00006), but they often share a surname from a short list (*u* ≈ 0.07). With these weights a surname typo no longer drags a true match below 0.95, and recall rises to 1.00 at rate 0.20 with precision unchanged.
+
+# 3. Calibrate
+
+![Precision, recall and F1 by threshold for the final pipeline (blocking, log(m/u) weights, rate 0.20, full answer key).](files/assign08_figs/threshold_curve.png)
+
+**Choice.** I chose a threshold of **0.93** and prioritize **precision**. A false link would attach one teacher's pension history to another person's certification record. That exposes private information and puts a wrong person into every later analysis, while a missed link only drops one person from the linked file. Precision is 1.00 from 0.89 upward and recall stays at 1.00 up to 0.97. Rather than take 0.89, which sits one step above the first false link (0.88), I took the middle of that safe range, so the rule still holds if real data are a little messier than the simulation. The same curve at rates 0.10 and 0.40 is error-free over the same range, except for the 3 blocked pairs at rate 0.40. If missing people cost more than wrong links, say for a headcount used to allocate funding, the same data would justify a lower threshold near 0.89.
+
+**Review band.**
+
+```{r}
+t("t3c_review_band.csv") |>
+  k(col.names = c("Pipeline", "Pairs in band", "True matches", "Share correct"))
+```
+
+Under the workshop rule, all three pairs in the 0.85–0.95 band are true matches (the surname typos), so a reviewer would be right to accept them. In practice, that is a sign the workshop threshold sits too high. Under my weights, the band from 0.85 up to 0.93 holds two pairs, both unrelated people with a similar surname who were born one day apart. Their share correct is zero, and a reviewer should reject them.
+
+# 4. Analyze
+
+## 4a. Error diagnosis
+
+At threshold 0.93 the final pipeline makes **no** errors at rates 0.10 and 0.20, and three false negatives at rate 0.40. There are not 10 + 10 errors to list, so the table shows the cases *closest* to becoming errors:
+
+- **False negatives:** the 10 lowest-scoring true matches that reached the probabilistic step, pooled over the three rates.
+- **False positives:** the 10 highest-scoring non-matches. These are the next false links if the threshold were lowered.
+
+The last column marks the ones that actually are errors at 0.93.
+
+```{r}
+t("t4a_errors_listed.csv") |>
+  select(type, corruption_rate, record_id_a, record_id_b, last_name_sim, first_name_sim,
+         dob_sim, match_score, field_responsible, cause, error_at_chosen_threshold) |>
+  k(col.names = c("Type", "Rate", "TRS", "TEA", "Last", "First", "DOB", "Score",
+                  "Field", "Cause", "Error at 0.93"))
+t("t4a_error_causes.csv") |> k()
+```
+
+The pattern is simple:
+
+- **Typos:** every near-miss among true matches is a last-name typo. Abbreviated first names and DOB shifts never reach this stage, because Rules 2 and 3 catch them.
+- **Blocking:** the only actual errors are the three typos in the first letter of the surname. Blocking removes them before they can be scored.
+- **Similar names:** every near-miss false positive is an unrelated pair with a similar or identical surname. The dangerous ones also have birth dates one day apart (DOB similarity 0.95).
+- **Date corruption:** none of the listed errors come from it, because Rule 3 handles DOB shifts.
+
+## 4b. Downstream effect on a count
+
+```{r}
+t("t4b_count_bias_by_rate.csv") |>
+  select(corruption_rate, true_count, links, fp, fn, net_bias) |>
+  k(col.names = c("Rate", "True count", "Linked count", "False links (+)",
+                  "Missed links (−)", "Net bias"))
+```
+
+The count of people in both TRS and TEA equals true links plus false links. False negatives push it **down** and false positives push it **up**. At my threshold there are no false links, so the bias can only go one way: an **undercount**, of 0 at rates 0.10–0.20 and 3 people (3%) at rate 0.40. No record is linked more than once, so duplicates add nothing. Lowering the threshold below 0.89 flips the direction: the two to four near-miss pairs would turn into an overcount of up to 4 people.
+
+## 4c. Deterministic rules alone
+
+```{r}
+t("t4c_by_rate.csv") |>
+  k(col.names = c("Rate", "Det. precision", "Det. recall", "True links added",
+                  "False links added", "Combined precision", "Combined recall"))
+```
+
+The rules alone are perfectly precise but miss 4–9% of true matches. The probabilistic step adds 4, 7 and 6 true matches (all of them last-name typos) at the three rates, and adds no false links.
+
+## 4d. EM estimate of *m* and *u* (optional)
+
+I fit the Fellegi-Sunter two-class mixture by EM on the binary agreement patterns of all 250,000 pairs, without the answer key.
+
+```{r}
+t("t4d_em_vs_key.csv") |>
+  select(field, m_key, m_em, u_key, u_em, weight_key_norm, weight_em_norm) |> k()
+```
+
+The EM weights land within 0.01 of the key-based weights, and both give precision and recall of 1.00 at 0.93. EM puts the match rate at 0.06% of pairs (the true share is 0.04%), and it puts *m* for DOB too low (0.66 against 0.96). It treats some unrelated pairs that share a full name as matches. But because *u* for DOB is so small, the weight barely moves. This matters because in a real project, without an answer key, EM is how the weights in 2d would have to be set.
+
+# 5. Report
+
+**The question.** How many people in the Teacher Retirement System file also appear in the Texas Education Agency certification file, and which TRS and TEA records belong to the same person? The two files share no ID number, only name and date of birth.
+
+**Method.** I linked the files in two stages:
+
+1. **Exact rules.** Three rules link pairs that agree exactly on name and birth date, allowing an abbreviated first name or a birth date off by one day.
+2. **Scoring.** Every remaining pair whose surnames start with the same letter gets a score from 0 to 1. The score weights each field by how much more often true matches agree on it than strangers do. Birth date gets 64% of the weight, first name 18% and surname 17%.
+
+Pairs scoring **0.93** or more are linked. I chose that threshold to favor **precision**: wrongly merging two people's pension and certification records is worse, for privacy and for every later analysis, than leaving one person unlinked.
+
+```{r}
+t("t4c_report_table.csv") |>
+  select(step, links, precision, recall, f1) |>
+  k(col.names = c("Step", "Links", "Precision", "Recall", "F1"))
+```
+
+At the default 20% corruption, the exact rules find 93 of the 100 people who are truly in both files, with no mistakes. The scoring step finds the remaining 7, again with no mistakes. *Precision* is the share of links that are correct, *recall* is the share of true pairs that were found, and *F1* combines the two.
+
+![Threshold curve: how precision, recall and F1 change as the linking threshold moves (rate 0.20). The dotted line marks the chosen threshold.](files/assign08_figs/threshold_curve.png)
+
+**How to read the figure.** Moving the threshold left links more pairs: recall stays at 1.00, but between 0.70 and 0.88 two to four strangers get linked, so precision drops. Moving it right links fewer: precision stays at 1.00, but above 0.97 real people start to drop out. Anywhere between 0.89 and 0.97 gives a perfect result on this data. I picked 0.93, the middle of that range, so that slightly messier real records would not immediately push the rule into errors. A reader who cares more about counting everyone than about protecting privacy should move it toward 0.89, and the figure shows what that costs.
+
+**When the data get worse.** At 40% corruption the same method still makes no false links, but it misses 3 of the 100 people. All three had a typo in the first letter of their surname, which takes them out of the comparison groups before any score is computed. In that setting the linked file would undercount the overlap between the two systems by about 3%. A count built from it should be reported as a lower bound, not a point estimate.
+
+**What the linked file cannot tell you.** A link says only that two records probably describe the same person. It does not say whether that person is still teaching, why they appear in both systems, or whether the dates in either file are right. The file also says nothing about the 400 people in each system who have no partner: some truly appear in only one system, and some may be matches that this simulation never created and that this method was never tested on.
+
+**Limits.** These perfect scores describe a forgiving simulation, not a real linkage:
+
+- **Few kinds of error.** Each corrupted record has exactly one error, of one of three kinds. Real records add nicknames, married-name changes, hyphenated and reordered surnames, swapped day and month, and missing fields.
+- **A thin pool of strangers.** The non-matches are random draws, never relatives or namesakes born in the same week.
+- **Common names fare worse.** Even here, unrelated people in the Johnson/Jonson family have a surname similarity of 0.9 or more 11.6% of the time, against 6.9% for other surnames. In real data, people with very common surnames (in Texas, names such as Garcia, Hernandez, Johnson and Williams) and people whose names are more often misspelled or re-ordered by data-entry clerks would be linked less reliably. Those groups are not random, so a linkage that looks accurate overall can still be less accurate for some communities, and any comparison across groups would inherit that difference.
+- **The answer key is assumed correct.** If it were wrong — a pair it calls a match is really two people, or it misses true matches among records 101–500 — then every precision and recall figure here would be off, and so would the threshold chosen from them. Without a key, these conclusions hold only if the EM model's assumptions hold: fields that err independently, and a match rate and error rates that are the same across groups. Neither assumption can be checked from the linked file alone.
+
+# Data note
+
+- **Source:** simulated with the workshop generator. TRS and TEA have 500 records each, the first 100 TEA records are the same people as TRS_1–TRS_100, and the seed is `set.seed(42)`. Corruption rates used: 0.10, 0.20 (the headline results) and 0.40. Records are fictional and are not posted. Only IDs, similarity scores and summary tables are.
+- **Method:**
+  - Standardization: lower-case, trimmed, letters only.
+  - Rules: (1) full name + DOB, (2) surname + first initial + DOB, (3) full name + DOB ± 1 day.
+  - Blocking: first letter of the standardized surname.
+  - Similarities: `stringdist` `"jw"`, which with its default `p = 0` is plain Jaro, not Jaro-Winkler. DOB scores 1 for the same day, 0.95 for one day apart, 0 otherwise.
+  - Weights: log(m/u), normalized (surname 0.175, first name 0.180, DOB 0.644).
+  - Threshold: link at ≥ 0.93, with a review band of 0.85 to 0.93.
+- **Selection:** the simulation leaves out records with missing fields, duplicate records within a file, people who appear in TEA but changed their names, and any relationship between the two files beyond the 100 planted matches. The answer key covers only those 100 pairs and is assumed complete and correct.
+- **Known gaps:**
+  - The probabilistic step does not enforce one-to-one links. None occurred here, but real data would need it.
+  - Blocking loses any typo in the first letter of a surname (3 of the 9 surname typos at rate 0.40).
+  - The m/u weights were estimated with the answer key. The EM estimates in 4d show they can be recovered without it in this simulation, which is not a guarantee for real data.
+
+# Code
+
+```{r}
+#| file: files/assignment08.R
+#| eval: false
+#| code-fold: true
+#| code-summary: "Full script: files/assignment08.R"
+```

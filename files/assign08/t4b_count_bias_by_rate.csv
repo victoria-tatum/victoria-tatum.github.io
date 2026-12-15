@@ -1,0 +1,4 @@
+corruption_rate,true_count,net_bias,links,tp,fp,fn,precision,recall,f1
+0.1,100,0,100,100,0,0,1,1,1
+0.2,100,0,100,100,0,0,1,1,1
+0.4,100,-3,97,97,0,3,1,0.97,0.9847715736040609

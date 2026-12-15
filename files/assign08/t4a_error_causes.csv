@@ -1,0 +1,5 @@
+set,type,cause,n
+actual errors at chosen threshold (3 rates),false negative,"typo (last name, first letter: blocked)",3
+the 10 + 10 listed near-misses,false negative,typo (last name),7
+the 10 + 10 listed near-misses,false negative,"typo (last name, first letter: blocked)",3
+the 10 + 10 listed near-misses,false positive,unrelated people with similar names,10

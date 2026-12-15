@@ -1,0 +1,4 @@
+corruption_rate,det_precision,det_recall,prob_true_added,prob_false_added,combined_precision,combined_recall
+0.1,1,0.96,4,0,1,1
+0.2,1,0.93,7,0,1,1
+0.4,1,0.91,6,0,1,0.97

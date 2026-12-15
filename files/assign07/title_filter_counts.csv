@@ -1,0 +1,19 @@
+channel,period,match,n
+BBC News,election week,FALSE,126
+BBC News,election week,TRUE,39
+BBC News,post,FALSE,771
+BBC News,post,TRUE,76
+BBC News,pre,FALSE,1203
+BBC News,pre,TRUE,68
+Fox News,election week,FALSE,275
+Fox News,election week,TRUE,95
+Fox News,post,FALSE,2044
+Fox News,post,TRUE,215
+Fox News,pre,FALSE,2787
+Fox News,pre,TRUE,235
+NBC News,election week,FALSE,245
+NBC News,election week,TRUE,93
+NBC News,post,FALSE,1894
+NBC News,post,TRUE,278
+NBC News,pre,FALSE,2601
+NBC News,pre,TRUE,288

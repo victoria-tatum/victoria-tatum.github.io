@@ -1,0 +1,15 @@
+step,call,pages,search_calls,units
+"2b pre: search, relevance",search.list,2,2,0
+"2b pre: search, viewCount",search.list,2,2,0
+2b/4 pre: stats for search results,videos.list,4,0,4
+2c: channel details (3 channels),channels.list,1,0,1
+2c: uploads back to 1 Sep (NBC),playlistItems.list,140,0,140
+2c: uploads back to 1 Sep (Fox),playlistItems.list,140,0,140
+2c: uploads back to 1 Sep (BBC),playlistItems.list,60,0,60
+2c: stats for title-matched videos,videos.list,20,0,20
+"2d pre: comments, 12 videos x <=300",commentThreads + comments.list,72,0,72
+"2e post: search, relevance",search.list,2,2,0
+"2e post: search, viewCount",search.list,2,2,0
+2e post: stats for search results,videos.list,4,0,4
+"2e post: comments, 12 videos x <=300",commentThreads + comments.list,72,0,72
+Optional 8: httr2 rerun of one page,commentThreads.list,1,0,1

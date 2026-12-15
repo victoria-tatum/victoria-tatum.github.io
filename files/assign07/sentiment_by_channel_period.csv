@@ -1,0 +1,7 @@
+channel,period,comments,share_positive,share_negative,share_neither
+BBC News,before,1191,0.237,0.367,0.396
+BBC News,after,1201,0.256,0.417,0.326
+Fox News,before,1127,0.233,0.337,0.429
+Fox News,after,1273,0.275,0.388,0.337
+NBC News,before,1185,0.282,0.357,0.361
+NBC News,after,1215,0.327,0.323,0.35

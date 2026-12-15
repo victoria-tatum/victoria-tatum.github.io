@@ -1,0 +1,39 @@
+{
+  "source": "YouTube Data API v3 via tuber",
+  "tuber": "3.1.0",
+  "credential": "API key (public data only); key read from YOUTUBE_KEY, not stored",
+  "permission": "YouTube API Services Terms and Developer Policies; non-authorized data, kept <= 30 days (III.E.4); no scraping (III.E.6)",
+  "period": "pre",
+  "collected_at": "2026-12-15 01:28:29 UTC",
+  "search": {
+    "term": "US midterm election",
+    "orders": ["relevance", "viewCount"],
+    "published_after": "2026-09-01T00:00:00Z",
+    "published_before": "2026-10-28T00:00:00Z",
+    "max_results": 100,
+    "returned": [100, 100],
+    "total_reported": {
+      "relevance": 1000000,
+      "viewCount": 1000000
+    },
+    "duplicates_dropped": {
+      "relevance": 2,
+      "viewCount": 0
+    }
+  },
+  "channels": {
+    "NBC News": "UCeY0bbntWzzVIaj2z3QigXg",
+    "Fox News": "UCXIJgqnII2ZOINSWNOGFThA",
+    "BBC News": "UC16niRr50-MSBwiO3YDb3RA"
+  },
+  "channel_route": "list_channel_videos() (uploads playlist), newest first, until before 1 Sep 2026",
+  "title_filter": "midterm|election|senate|house race|ballot|\\bvot(e|er|ers|ing)\\b|polls?\\b|governor|congress|gop|democrats?\\b|republicans?\\b",
+  "target_filter": "midterm|us election|congress|senate|governor|\\bgop\\b|\\bdems?\\b|republican|democrat|blue wave|landslide|ballot|\\bvoters\\b",
+  "excluded_on_reading": ["QOohGyMfHSc", "ppauFjHWncY", "qLXSvxal-m4", "bIxzBfzVv5A", "8nWECs7q4pc", "BOghTHbXDCI", "u7nDEw8966c", "sYAtX6IeT1E", "5XeU2UHoiwM", "wiBSDYDK2Uc", "TAQkog2vSw4", "MQimBC-531s", "C69JWy33eHw", "DXCWxTmEAOE", "THx0XXBQUkg", "jcTP7vniE-Y", "mrcAfS6S1G0", "eXvBdW6GFDU", "IeP_YiNQ4M4", "nPIFliBJgpg", "C7APVusA9zM"],
+  "selection": "Per channel: the 4 US-midterm videos (both filters, minus exclusions) with most reported comments, published 1 Sep - 27 Oct 2026",
+  "comment_cap": 300,
+  "n_videos": 12,
+  "n_comments": 3592,
+  "retention": "Delete data/youtube/ within 30 days (YouTube API Developer Policies III.E.4)",
+  "delete_by": "2027-01-14"
+}

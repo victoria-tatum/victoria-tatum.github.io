@@ -7,3 +7,14 @@ _site/
 .Renviron
 /.quarto/
 **/*.quarto_ipynb
+
+# Assignment 6: raw CPD documents (post log + manifest only)
+data/cpd_xi/docs/
+
+# Assignment 7: raw YouTube data (API key = non-authorized data, 30-day retention).
+# Only logs, manifests and aggregate tables in files/assign07/ are posted.
+data/youtube/
+
+# Assignment 8: simulated TRS/TEA records and pair-level files (never posted).
+# Only aggregate tables in files/assign08/ and figures in files/assign08_figs/ are posted.
+data/linkage/

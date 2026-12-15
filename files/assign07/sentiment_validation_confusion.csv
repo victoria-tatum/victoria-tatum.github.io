@@ -1,0 +1,10 @@
+dictionary,hand,n
+positive,positive,4
+negative,positive,1
+neither,positive,0
+positive,negative,3
+negative,negative,13
+neither,negative,10
+positive,neither,3
+negative,neither,0
+neither,neither,6

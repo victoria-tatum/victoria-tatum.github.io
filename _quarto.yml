@@ -18,6 +18,8 @@ website:
           - assignment03.qmd
           - assignment04.qmd
           - assignment05.qmd
+          - assignment07.qmd
+          - assign_linkage.qmd
       - href: cv.qmd
         text: Resume
     right:

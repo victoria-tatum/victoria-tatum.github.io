@@ -1,0 +1,5 @@
+channel,comments,share_replies,share_zero_likes,median_likes,max_likes,top1pct_share_of_likes
+BBC News,2392,0.083,0.729,0,180,0.542
+Fox News,2400,0.112,0.762,0,279,0.466
+NBC News,2400,0.072,0.725,0,52,0.31
+All,7192,0.089,0.739,0,279,0.488

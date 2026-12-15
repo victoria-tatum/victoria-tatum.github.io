@@ -1,0 +1,12 @@
+run_at,bucket,quota_used,quota_limit,note
+2026-12-15 01:25:01 UTC,data,452,10000,logged
+2026-12-15 01:25:01 UTC,search,8,100,logged
+2026-12-15 01:27:16 UTC,data,94,10000,ESTIMATED: 14 videos x ~6.7 units; run not logged
+2026-12-15 01:27:16 UTC,search,0,100,estimated
+2026-12-15 01:27:43 UTC,data,20,10000,logged
+2026-12-15 01:27:43 UTC,search,0,100,logged
+2026-12-15 01:28:29 UTC,data,3,10000,logged
+2026-12-15 01:28:29 UTC,search,0,100,logged
+2026-12-15 01:28:48 UTC,data,4,10000,logged
+2026-12-15 01:28:48 UTC,search,0,100,logged
+2026-12-15 01:35:00 UTC,data,3,10000,"httr2 requests (Part 8) are not counted by tuber: 3 commentThreads pages, added by hand"

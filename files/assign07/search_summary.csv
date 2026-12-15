@@ -1,0 +1,5 @@
+period,order,total_results_reported,rows_returned,duplicated_rows,unique_videos,overlap_both_orders
+pre,relevance,1000000,100,2,98,21
+pre,viewCount,1000000,100,0,100,21
+post,relevance,1000000,100,1,99,20
+post,viewCount,1000000,100,6,94,20

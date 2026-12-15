@@ -1,0 +1,231 @@
+---
+title: "Assignment 07"
+subtitle: "YouTube API: 2026 US midterm elections"
+format: html
+code-overflow: wrap
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+library(jsonlite)
+options(scipen = 999)
+
+p   <- \(f) read_csv(file.path("files/assign07", f), show_col_types = FALSE)
+pct <- \(x, d = 0) scales::percent(x, accuracy = 10^-d)
+tbl <- \(x, ...) kable(x, format.args = list(big.mark = ","), ...)
+
+quota_plan <- p("quota_plan.csv")
+quota_used <- p("quota_used.csv")
+search     <- p("search_summary.csv")
+top_chan   <- p("search_top_channels.csv")
+reach      <- p("channel_uploads_reach.csv")
+vs_search  <- p("channel_vs_search.csv")
+targets    <- p("comment_targets.csv")
+excl       <- p("comment_target_exclusions.csv")
+recv       <- p("comments_received_vs_reported.csv")
+status     <- p("collection_status.csv")
+likes      <- p("likes_replies_summary.csv")
+authors    <- p("authorship_concentration.csv")
+dups       <- p("exact_duplicates.csv")
+kwic_tally <- p("kwic_tally.csv")
+phrases    <- p("phrase_counts.csv")
+sent       <- p("sentiment_by_channel_period.csv")
+agree      <- p("sentiment_validation_agreement.csv")
+confusion  <- p("sentiment_validation_confusion.csv")
+lsd_words  <- p("lsd_election_words.csv")
+httr2_chk  <- p("httr2_check.csv")
+man_pre    <- read_json("files/assign07/manifest_pre.json")
+man_post   <- read_json("files/assign07/manifest_post.json")
+
+all_likes   <- filter(likes, channel == "All")
+all_authors <- filter(authors, channel == "All")
+units_used  <- sum(quota_used$quota_used[quota_used$bucket == "data"])
+search_used <- sum(quota_used$quota_used[quota_used$bucket == "search"])
+```
+
+[Download the R script](files/assignment07.R) · [Logs, manifests and tables](https://github.com/victoria-tatum/victoria-tatum.github.io/tree/main/files/assign07)
+
+Only aggregate tables are posted. The comments are stored locally and deleted by `r man_pre$delete_by`.
+
+# Report
+
+**Collection.** I searched for "`r man_pre$search$term`" twice (relevance and view count, 100 results each) for videos published 1 September – 27 October 2026, and again for 4 November – 14 December. I chose three channels that differ in kind: NBC News (national network), Fox News (cable) and BBC News (international). For each, I listed uploads back to 1 September, filtered titles, and collected up to 300 comments from the four most-commented midterm videos per period. Total: `r scales::comma(sum(recv$n_received))` comments from `r nrow(recv)` videos, using about `r units_used` units and `r search_used` search calls.
+
+**Search vs. channels.** YouTube reported `r scales::comma(search$total_results_reported[1])` results per search but returned 100. The two orderings shared `r search$overlap_both_orders[1]` videos before the election and `r search$overlap_both_orders[3]` after. Relevance results were led by Al Jazeera English and view-count results by CNN. Of the `r sum(vs_search$title_matched_pre)` election-titled videos my three channels posted before the election, search found `r sum(vs_search$also_in_search)`. Listing uploads back to 1 September took `r paste(reach$units_to_1_sep, collapse = ", ")` units (BBC, Fox, NBC).
+
+**Title filter.** Reading 20 kept and 20 dropped titles per channel showed the filter was too broad: it kept foreign elections (Spain, Israel, Germany, Brazil) and congressional news unrelated to the campaign. It also missed a few titles that name only candidates. For comment collection I used a narrower US filter and excluded `r nrow(excl)` titles after reading them.
+
+**Comments received.** The videos reported `r scales::comma(sum(recv$n_reported))` comments; I received `r pct(sum(recv$n_received) / sum(recv$n_reported))`. The gap is mainly the 300-comment cap: the one video under the cap returned all its comments, and no video had comments disabled. tuber collects newest comments first; a "relevance" request shared only `r httr2_chk$in_tuber_first100[2]` of its first 100 comments with my sample. Replies were `r pct(all_likes$share_replies)` of comments, `r pct(all_likes$share_zero_likes)` had no likes, and the top 1% of comments held `r pct(all_likes$top1pct_share_of_likes)` of likes. The 10% most active authors wrote `r pct(all_authors$top10pct_authors_share)` of comments. `r dups$duplicated_texts` texts appeared more than once.
+
+**kwic reading.** *Democrat\** and *republican\** mostly named a party or a grievance. *Trump* named the candidate or a grievance. *Vote\** was mostly about process, especially whether Trump's \$5,000 pledge was legal. *Ballot\** mostly quoted Trump asking supporters to vote as if he were "on the ballot". I added *on the ballot* and *vote buying* as phrases. Of the five assigned phrases, only *senate race* (3) and *election fraud* (1) appeared.
+
+**Keyness.** Distinctive words follow the videos. NBC News comments name its interview guests (El-Sayed, Kennedy, Schumer). Fox News comments use *border*, *invasion*, *lies* and the names of White House staff from its segments. BBC News comments use *war*, *Iran*, *world* and *UK*. Before Election Day, *bribe* and *five_thousand_dollars* lead because several pre-election videos were about the \$5,000 pledge; after, *lost*, *won* and *congratulations* lead.
+
+**Sentiment.** The LSD2015 dictionary labels more comments negative than positive in every channel and period except NBC News after the election. Against my hand codes for 40 random comments, agreement was `r pct(agree$agreement, 1)` (κ = `r agree$cohens_kappa`), so small differences between groups are not reliable. The dictionary misses negative comments without negative words, reads sarcasm literally, scores *right* as positive, and has no entry for *landslide* or *rigged*.
+
+**Data-generating process.** These comments come from people who chose to comment, on videos the channels posted and I selected by comment count, returned newest first and capped at 300. I collected after the result was known. The results describe the comments returned for these videos and, at most, these channels' audiences, not voters.
+
+## Comparison with Assignment 6
+
+```{r}
+#| echo: false
+tribble(
+  ~` `, ~`Summit tweets (2021)`, ~`Presidential documents (CPD)`, ~`YouTube comments (2026)`,
+  "Produced by", "Twitter users", "The White House", "Viewers of three news channels",
+  "For whom", "Followers, hashtag audience", "The public record", "Other commenters",
+  "Selected by", "Keyword search, 10-day window", "Federal Register editors; my query", "My search, channels, filters, cap; YouTube's order",
+  "Collect again?", "No (API closed)", "Yes (public domain)", "Partly; copy deleted after 30 days",
+  "Supports claims about", "An online public", "A government", "An audience, not the electorate"
+) |> tbl()
+```
+
+# Data note
+
+```{r}
+#| echo: false
+tribble(
+  ~Item, ~Detail,
+  "Source", paste0("YouTube Data API v3 via tuber ", man_pre$tuber),
+  "Permission", "YouTube API terms and Developer Policies; API key only; data kept no more than 30 days (III.E.4); no scraping (III.E.6). The key is stored in .Renviron, not in the code or manifests.",
+  "Quota", paste0("Planned ", sum(quota_plan$units), " units and ", sum(quota_plan$search_calls), " search calls; used about ", units_used, " units and ", search_used, " search calls."),
+  "Retention", paste0("Delete by ", man_pre$delete_by, " (pre) and ", man_post$delete_by, " (post)."),
+  "Search", paste0('"', man_pre$search$term, '"; order = relevance and viewCount; 100 results each'),
+  "Windows", "1 Sep – 27 Oct 2026 and 4 Nov – 14 Dec 2026; collected 14 Dec 2026",
+  "Channels", "NBC News, Fox News, BBC News (uploads playlist)",
+  "Title filter", paste0("Broad keyword filter; narrower US filter for comment videos; ", nrow(excl), " titles excluded after reading. Exact patterns are in the manifests."),
+  "Caps", "4 videos per channel per period; 300 comments per video, newest first",
+  "Known gaps", "Collected after the election; cap keeps 5–59% of each video's comments; several videos cover the same story; hand coding by one coder."
+) |> tbl()
+```
+
+# Collection
+
+## Quota
+
+```{r}
+#| echo: false
+quota_plan |> tbl(col.names = c("Step", "Endpoint", "Pages", "Search calls", "Units"))
+quota_used |>
+  mutate(note = case_when(str_detect(note, "ESTIMATED") ~ "Estimated (run not logged)",
+                          str_detect(note, "httr2") ~ "httr2 requests, added by hand",
+                          TRUE ~ ""),
+         run_at = str_sub(run_at, 12, 16)) |>
+  group_by(run_at) |>
+  summarise(units  = sum(quota_used[bucket == "data"]),
+            search = sum(quota_used[bucket == "search"]),
+            note   = paste(unique(note[note != ""]), collapse = "")) |>
+  tbl(col.names = c("Run (UTC, 15 Dec)", "Units", "Search calls", "Note"))
+```
+
+## Searches
+
+```{r}
+#| echo: false
+search |> mutate(period = str_to_title(period)) |> tbl(col.names = c("Period", "Order", "Reported", "Returned", "Duplicates", "Unique", "In both orders"))
+top_chan |> group_by(period, order) |> slice_max(videos, n = 3, with_ties = FALSE) |>
+  summarise(channels = paste0(channel_title, " (", videos, ")", collapse = ", "), .groups = "drop") |>
+  arrange(desc(period)) |> mutate(period = str_to_title(period)) |>
+  tbl(col.names = c("Period", "Order", "Top channels (videos)"))
+```
+
+## Channels
+
+```{r}
+#| echo: false
+reach |> select(channel, videos_per_day, units_to_1_sep) |>
+  left_join(vs_search, by = "channel") |>
+  tbl(col.names = c("Channel", "Uploads per day", "Units to 1 Sep", "Election titles (pre)", "Also in search", "Missed by search"))
+```
+
+Title filter check: [20 kept and 20 dropped titles per channel](files/assign07/title_filter_check.csv).
+
+```{r}
+#| echo: false
+targets |> arrange(channel, desc(period), desc(comment_count)) |>
+  mutate(title = str_trunc(title, 60), period = str_to_title(period),
+         date = format(date, "%d %b")) |>
+  select(channel, period, date, title, comment_count) |>
+  tbl(col.names = c("Channel", "Period", "Published", "Title", "Comments"))
+```
+
+## Comments
+
+![](files/assign07_figs/p1_received_vs_reported.png)
+
+```{r}
+#| echo: false
+status |> tbl(col.names = c("Channel", "Status", "Videos"))
+likes |> mutate(across(c(share_replies, share_zero_likes, top1pct_share_of_likes), pct)) |>
+  tbl(col.names = c("Channel", "Comments", "Replies", "Zero likes", "Median likes", "Max likes", "Top 1% share of likes"))
+authors |> mutate(top10pct_authors_share = pct(top10pct_authors_share)) |>
+  tbl(col.names = c("Channel", "Authors", "Comments", "Top 10% authors' share", "Authors with 5+", "Max by one author"))
+dups |> tbl(col.names = c("Repeated texts", "Comments", "Same author", "Different authors", "Across videos", "Across channels"))
+```
+
+![](files/assign07_figs/p2_like_concentration.png)
+
+# Text analysis
+
+## kwic reading (20 lines per term)
+
+```{r}
+#| echo: false
+kwic_tally |> select(pattern, party, candidate, process, grievance, other) |>
+  tbl(col.names = c("Term", "Party", "Candidate", "Process", "Grievance", "Other"))
+```
+
+## Phrases
+
+```{r}
+#| echo: false
+phrases |> group_by(phrase) |> summarise(total = sum(n)) |> arrange(desc(total)) |>
+  mutate(phrase = str_replace_all(phrase, "_", " ")) |>
+  tbl(col.names = c("Phrase", "Occurrences"))
+```
+
+![](files/assign07_figs/p3_phrases.png)
+
+## Keyness
+
+::: {.panel-tabset}
+### NBC News
+![](files/assign07_figs/p4_keyness_nbc.png)
+
+### Fox News
+![](files/assign07_figs/p4_keyness_fox.png)
+
+### BBC News
+![](files/assign07_figs/p4_keyness_bbc.png)
+
+### Before vs. after
+![](files/assign07_figs/p4_keyness_period.png)
+:::
+
+## Sentiment
+
+![](files/assign07_figs/p5_sentiment.png)
+
+```{r}
+#| echo: false
+sent |> mutate(across(starts_with("share"), pct), period = str_to_title(period)) |>
+  tbl(col.names = c("Channel", "Period", "Comments", "Positive", "Negative", "Neither"))
+agree |> mutate(agreement = pct(agreement, 1)) |>
+  tbl(col.names = c("Comments coded", "Agreement", "Cohen's kappa"))
+confusion |> pivot_wider(names_from = hand, values_from = n) |>
+  rename(`Dictionary (rows) / hand (columns)` = dictionary) |> tbl()
+lsd_words |> filter(word %in% c("right", "lost", "won", "win", "fraud", "rigged", "landslide", "sweep", "flip", "red", "blue")) |>
+  arrange(desc(hits)) |> mutate(lsd = if_else(lsd == "-", "not in dictionary", lsd)) |>
+  tbl(col.names = c("Word", "LSD2015", "Uses"))
+```
+
+## Optional: httr2
+
+```{r}
+#| echo: false
+httr2_chk |> select(order, first_page, in_tuber_first100) |>
+  tbl(col.names = c("Order", "Comments on first page", "Also in tuber's first 100"))
+```
+
+The same request in "time" order matches tuber exactly. tuber adds paging, reply collection and quota tracking.
